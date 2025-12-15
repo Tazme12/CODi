@@ -1,44 +1,91 @@
-import tkinter as tk
 import os
 from google import genai
-import subprocess
-import difflib
 from dotenv import load_dotenv
+from pygls.server import LanguageServer
+from lsprotocol.types import (
+    TEXT_DOCUMENT_CODE_ACTION,
+    CodeAction,
+    CodeActionKind,
+    CodeActionParams,
+    Command,
+    TextEdit,
+    WorkspaceEdit,
+    Range,
+    Position,
+)
 
 load_dotenv()
 API_KEY = os.getenv("API_KEY")
 
-filename = "test.py"
+server = LanguageServer("ai-code-optimizer", "v0.1")
 
-with open(filename, "r") as file:
-    content = file.read()
-
-client = genai.Client(api_key=api_key)
+client = genai.Client(api_key=API_KEY)
 
 generation_config = {
     "temperature": 0.5,
     "maxOutputTokens": 18000,
 }
 
-response = client.models.generate_content(
-    model="gemini-2.5-flash",
-    contents=f"""Your job is to fix add comments and 
-    refactor code (comments should only be about the 
-    individual important lines of code, comments should 
-    be no more than 7 words), you must not change 
-    anything that does not need to be changed all 
-    variables must be in camel case and the code 
-    must still work the same way or the intended way. 
-    you must not display your thinking. remove any markdown,
-    and dont mention it. Read this file {content}""",
-)
+
+@server.feature(TEXT_DOCUMENT_CODE_ACTION)
+def code_actions(params: CodeActionParams):
+    action = CodeAction(
+        title="Optimize with CODi",
+        kind=CodeActionKind.RefactorRewrite,
+        command=Command(
+            title="Optimize with AI",
+            command="aiOptimizer.optimize",
+            arguments=[params.text_document.uri]
+        )
+    )
+    
+    return [action]
 
 
-with open("changed-code.py", "w") as file:
-    file.write(response.text)
+@server.command("aiOptimizer.optimize")
+def optimize_command(params):
+    # This runs ONLY when the user clicks the menu item
+    uri = params[0]
+    document = server.workspace.get_text_document(uri)
+    content = document.source
+    
+    # Run AI optimization
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=f"""Your job is to fix add comments and 
+        refactor code (comments should only be about the 
+        individual important lines of code, comments should 
+        be no more than 7 words), you must not change 
+        anything that does not need to be changed all 
+        variables must be in camel case and the code 
+        must still work the same way or the intended way. 
+        you must not display your thinking. remove any markdown,
+        and dont mention it. Read this file {content}""",
+    )
+    
+    # Apply the edit
+    line_count = len(document.lines)
+    full_range = Range(
+        start=Position(line=0, character=0),
+        end=Position(line=line_count, character=0)
+    )
+    
+    edit = WorkspaceEdit(
+        changes={
+            uri: [
+                TextEdit(
+                    range=full_range,
+                    new_text=response.text
+                )
+            ]
+        }
+    )
+    
+    server.apply_edit(edit)
 
-with open("changed-code.py", "r") as file:
-    updatedContent = file.read()
+
+if __name__ == "__main__":
+    server.start_io()
 
 # subprocess.run(['open', '-a', 'Visual Studio Code', filename])
 # subprocess.run(['open', '-a', 'Visual Studio Code', 'changed-code.py'])

@@ -1,0 +1,16 @@
+{
+    "name": "ai-code-optimizer",
+    "displayName": "AI Code Optimizer",
+    "description": "AI-powered code optimization",
+    "version": "0.1.0",
+    "engines": {
+      "vscode": "^1.60.0"
+    },
+    "categories": ["Programming Languages"],
+    "activationEvents": ["onLanguage:python"],
+    "main": "./extension.js",
+    "contributes": {},
+    "dependencies": {
+      "vscode-languageclient": "^8.0.0"
+    }
+  }
