@@ -44,12 +44,10 @@ def code_actions(params: CodeActionParams):
 
 @server.command("aiOptimizer.optimize")
 def optimize_command(params):
-    # This runs ONLY when the user clicks the menu item
     uri = params[0]
     document = server.workspace.get_text_document(uri)
     content = document.source
     
-    # Run AI optimization
     response = client.models.generate_content(
         model="gemini-2.5-flash",
         contents=f"""Your job is to fix add comments and 
@@ -63,7 +61,6 @@ def optimize_command(params):
         and dont mention it. Read this file {content}""",
     )
     
-    # Apply the edit
     line_count = len(document.lines)
     full_range = Range(
         start=Position(line=0, character=0),
