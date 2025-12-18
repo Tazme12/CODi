@@ -32,7 +32,7 @@ function activate(context) {
     outputChannel.appendLine('Language client started successfully');
   }).catch(error => {
     outputChannel.appendLine('ERROR: ' + error.toString());
-    vscode.window.showErrorMessage('Code Optimization Diagnostics intelligence failed: ' + err.message);
+    vscode.window.showErrorMessage('Code Optimization Diagnostics intelligence failed: ' + error.message);
   });
 }
 
@@ -64,7 +64,7 @@ function activateCSS(context) {
     outputChannel.appendLine('Language client started successfully');
   }).catch(error => {
     outputChannel.appendLine('ERROR: ' + error.toString());
-    vscode.window.showErrorMessage('Code Optimization Diagnostics intelligence failed: ' + err.message);
+    vscode.window.showErrorMessage('Code Optimization Diagnostics intelligence failed: ' + error.message);
   });
 }
 
@@ -77,5 +77,6 @@ function deactivate() {
 
 module.exports = {
   activate,
+  activateCSS,
   deactivate
 };
