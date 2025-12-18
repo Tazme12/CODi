@@ -101,8 +101,8 @@ if __name__ == "__main__":
 #     if choice == 'y':
 #         with open(oldFile, 'w') as file:
 #             file.writelines(newLines)
-#         print(f"✅ Changes applied to {oldFile}")
+#         print(f"Changes applied to {oldFile}")
 #     elif choice == 'n':
-#         print("❌ Changes rejected")
+#         print("Changes rejected")
 
 # showDiffWithAccept(filename, 'changed-code.py')
