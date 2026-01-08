@@ -16,10 +16,11 @@ function activate(context) {
   const clientOptions = {
     documentSelector: [
       { scheme: 'file', language: 'python' },
-      { scheme: 'file', language: 'css' }
+      { scheme: 'file', language: 'css' },
+      { scheme: 'file', language: 'javascript' }
     ],
     synchronize: {
-      fileEvents: vscode.workspace.createFileSystemWatcher('**/*.{py, css}')
+      fileEvents: vscode.workspace.createFileSystemWatcher('**/*.{py, css, js}')
     },
     outputChannel: outputChannel
   };
