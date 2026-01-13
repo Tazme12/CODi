@@ -53,7 +53,10 @@ def optimize_command(params):
         contents=f"""Your job is to fix add comments and 
         refactor code (comments should only be about the 
         individual important lines of code, comments should 
-        be no more than 7 words), you must not change 
+        be no more than 7 words, there should be a minimum 
+        of 3 comments per function or key section of code. 
+        comments should be put above the intended line and 
+        not next to it), you must not change 
         anything that does not need to be changed all 
         variables must be in camel case and the code 
         must still work the same way or the intended way. 
