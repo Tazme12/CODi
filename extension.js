@@ -9,7 +9,7 @@ function activate(context) {
   
   const serverOptions = {
     command: 'python3',
-    args: ['/Users/cameronthornton/CODi/main.py'],
+    args: ['/Users/cameronthornton/CODi/src/main.py'],
     transport: TransportKind.stdio
   };
   
