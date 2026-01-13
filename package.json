@@ -8,7 +8,7 @@
     },
     "categories": ["Programming Languages"],
     "activationEvents": ["onLanguage:python", "onLanguage:css", "onLanguage:javascript"],
-    "main": "./extension.js",
+    "main": "./src/extension.js",
     "contributes": {},
     "dependencies": {
       "vscode-languageclient": "^8.0.0"
