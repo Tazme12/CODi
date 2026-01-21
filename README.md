@@ -137,14 +137,6 @@ To work on this extension:
 - Check that your file is one of the supported languages
 - Look for error messages in the output channel
 
-## License
-
-[Add your license information here]
-
-## Contributing
-
-[Add contribution guidelines here]
-
 ## Author
 
 Cameron Thornton
