@@ -50,13 +50,14 @@ def optimize_command(params):
     
     response = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents=f"""Your job is to fix add comments and 
+        contents=f"""Your job is to fix, add comments and 
         refactor code (comments should only be about the 
         individual important lines of code, comments should 
         be no more than 7 words, there should be a minimum 
         of 3 comments per function or key section of code. 
         comments should be put above the intended line and 
-        not next to it), you must not change 
+        not next to it, there must not be a comment for 
+        every line of code), you must not change 
         anything that does not need to be changed all 
         variables must be in camel case and the code 
         must still work the same way or the intended way. 
