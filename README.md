@@ -1,4 +1,4 @@
-# CODi - Code Optimization Diagnostics Intelligence
+# CODi - Code Optimisation and Diagnostics Intelligence
 
 An AI-powered VS Code extension that automatically refactors and optimizes your code using Google's Gemini AI.
 
@@ -8,7 +8,7 @@ CODi is a VS Code extension that leverages Google's Gemini 2.5 Flash model to in
 
 ## Features
 
-- **AI-Powered Code Optimization**: Uses Google Gemini AI to analyze and refactor your code
+- **AI-Powered Code Optimisation**: Uses Google Gemini AI to analyze and refactor your code
 - **Intelligent Commenting**: Automatically adds concise, meaningful comments to important code sections
 - **Code Refactoring**: Ensures consistent variable naming (camelCase) and code structure
 - **Multi-Language Support**: Works with Python, CSS, and JavaScript files
