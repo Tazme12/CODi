@@ -59,14 +59,14 @@ args: ['/path/to/your/CODi/src/main.py']
 1. Open a Python, CSS, or JavaScript file in VS Code
 2. Right-click in the editor or use the command palette
 3. Select "Optimize with CODi" from the code actions menu
-4. The extension will analyze your code and apply optimizations automatically
+4. The extension will analyze your code and apply optimisations automatically
 
 ## How It Works
 
 CODi operates as a Language Server Protocol (LSP) implementation:
 
 1. **Extension Activation**: When you open a supported file, the VS Code extension (`extension.js`) starts the Python language server
-2. **Language Server**: The Python server (`main.py`) runs continuously, listening for optimization requests
+2. **Language Server**: The Python server (`main.py`) runs continuously, listening for optimisation requests
 3. **Code Analysis**: When triggered, the code is sent to Google's Gemini 2.5 Flash model
 4. **AI Processing**: The AI refactors the code according to these rules:
    - Adds 3+ concise comments per function (max 7 words each)
@@ -119,13 +119,13 @@ To work on this extension:
 
 1. Open the project in VS Code
 2. Press F5 to launch a new VS Code window with the extension loaded
-3. Open a supported file and test the optimization feature
-4. Check the "Code Optimization Diagnostics intelligence" output channel for logs
+3. Open a supported file and test the optimisation feature
+4. Check the "Code optimisation Diagnostics intelligence" output channel for logs
 
 ## Troubleshooting
 
 **Extension not activating:**
-- Check the output channel "Code Optimization Diagnostics intelligence" for error messages
+- Check the output channel "Code optimisation Diagnostics intelligence" for error messages
 - Ensure Python 3 is installed and accessible via `python3` command
 - Verify the path to `main.py` is correct in `extension.js`
 
