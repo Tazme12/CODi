@@ -26,7 +26,6 @@ generation_config = {
     "maxOutputTokens": 18000,
 }
 
-
 @server.feature(TEXT_DOCUMENT_CODE_ACTION)
 def code_actions(params: CodeActionParams):
     action = CodeAction(
@@ -40,7 +39,6 @@ def code_actions(params: CodeActionParams):
     )
     
     return [action]
-
 
 @server.command("aiOptimizer.optimize")
 def optimize_command(params):
