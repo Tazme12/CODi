@@ -29,18 +29,18 @@ generation_config = {
 @server.feature(TEXT_DOCUMENT_CODE_ACTION)
 def code_actions(params: CodeActionParams):
     action = CodeAction(
-        title="Optimize with CODi",
+        title="Optimise with CODi",
         kind=CodeActionKind.RefactorRewrite,
         command=Command(
-            title="Optimize with AI",
-            command="aiOptimizer.optimize",
+            title="Optimise with AI",
+            command="aiOptimiser.optimise",
             arguments=[params.text_document.uri]
         )
     )
     
     return [action]
 
-@server.command("aiOptimizer.optimize")
+@server.command("aiOptimiser.optimise")
 def optimize_command(params):
     uri = params[0]
     document = server.workspace.get_text_document(uri)

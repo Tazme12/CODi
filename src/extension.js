@@ -5,7 +5,7 @@ let client;
 let outputChannel;
 
 function activate(context) {
-  outputChannel = vscode.window.createOutputChannel('Code Optimization Diagnostics intelligence');
+  outputChannel = vscode.window.createOutputChannel('Code Optimisation Diagnostics intelligence');
   
   const serverOptions = {
     command: 'python3',
@@ -26,8 +26,8 @@ function activate(context) {
   };
   
   client = new LanguageClient(
-    'aiCodeOptimizer',
-    'AI Code Optimizer',
+    'aiCodeOptimiser',
+    'AI Code Optimiser',
     serverOptions,
     clientOptions
   );
@@ -36,7 +36,7 @@ function activate(context) {
     outputChannel.appendLine('Language client started successfully');
   }).catch(error => {
     outputChannel.appendLine('ERROR: ' + error.toString());
-    vscode.window.showErrorMessage('Code Optimization Diagnostics intelligence failed: ' + error.message);
+    vscode.window.showErrorMessage('Code Optimisation Diagnostics intelligence failed: ' + error.message);
   });
 }
 

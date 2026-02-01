@@ -1,7 +1,7 @@
 {
-    "name": "ai-code-optimizer",
-    "displayName": "AI Code Optimizer",
-    "description": "AI-powered code optimization",
+    "name": "ai-code-optimiser",
+    "displayName": "AI Code Optimiser",
+    "description": "AI-powered code optimisation",
     "version": "0.1.0",
     "engines": {
       "vscode": "^1.60.0"
