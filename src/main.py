@@ -29,7 +29,7 @@ generation_config = {
 @server.feature(TEXT_DOCUMENT_CODE_ACTION)
 def code_actions(params: CodeActionParams):
     action = CodeAction(
-        title="Optimise with CODi",
+        title="Optimise with C🫧Di",
         kind=CodeActionKind.RefactorRewrite,
         command=Command(
             title="Optimise with AI",
