@@ -41,7 +41,7 @@ def code_actions(params: CodeActionParams):
     return [action]
 
 @server.command("aiOptimiser.optimise")
-def optimize_command(params):
+def optimise_command(params):
     uri = params[0]
     document = server.workspace.get_text_document(uri)
     content = document.source
