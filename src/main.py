@@ -17,7 +17,7 @@ from lsprotocol.types import (
 load_dotenv()
 API_KEY = os.getenv("API_KEY")
 
-server = LanguageServer("ai-code-optimizer", "v0.1")
+server = LanguageServer("ai-code-optimiser", "v0.1")
 
 client = genai.Client(api_key=API_KEY)
 
