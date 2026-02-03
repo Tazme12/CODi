@@ -60,7 +60,10 @@ def optimise_command(params):
         variables must be in camel case and the code 
         must still work the same way or the intended way. 
         you must not display your thinking. remove any markdown,
-        and dont mention it. Read this file {content}""",
+        and dont mention it. You also must not generate any code 
+        that is not necessary to be generated, your purpose is 
+        to fix, add comments and refactor code, not to create 
+        entire files of code. Read this file {content}""",
     )
     
     line_count = len(document.lines)
