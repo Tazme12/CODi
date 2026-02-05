@@ -118,8 +118,8 @@ See `requirements.txt` for the complete list.
 To work on this extension:
 
 1. Open the project in VS Code
-2. Press F5 to launch a new VS Code window with the extension loaded
-   2a. Ensure Run & Debug is running "Run Extension"
+2. Press F5 to launch a new VS Code window with the extension loaded\
+2a. Ensure Run & Debug is running "Run Extension"
 3. Open a supported file and test the optimisation feature
 4. Check the "Code optimisation Diagnostics intelligence" output channel for logs
 
