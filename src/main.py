@@ -14,7 +14,7 @@ from lsprotocol.types import (
     Position,
 )
 
-loadDotenv()
+load_dotenv()
 API_KEY = os.getenv("API_KEY")
 
 server = LanguageServer("ai-code-optimiser", "v0.1")
@@ -34,7 +34,7 @@ def codeActions(params: CodeActionParams):
         command=Command(
             title="Optimise with AI",
             command="aiOptimiser.optimise",
-            arguments=[params.textDocument.uri]
+            arguments=[params.textDocument.uri, params.range]
         )
     )
     
@@ -44,11 +44,14 @@ def codeActions(params: CodeActionParams):
 def optimiseCommand(params):
     uri = params[0]
     rangeParam = params[1]
-    document = server.workspace.getTextDocument(uri)
+    document = server.workspace.get_text_document(uri)
     content = document.source
 
-    # if rangeParams.start.line != rangeParam.end.line or rangeParam.start.character != rangeParam.end.character:
-
+    if rangeParam.start.line != rangeParam.end.line or rangeParam.start.character != rangeParam.end.character:
+        lines = document.lines[rangeParam.start.line:rangeParam.end.line + 1]
+        content = '\n'.join(lines)
+    else:
+        content = document.source
     
     response = client.models.generateContent(
         model="gemini-2.5-flash",
@@ -70,24 +73,24 @@ def optimiseCommand(params):
         entire files of code. Read this file {content}""",
     )
     
-    lineCount = len(document.lines)
-    fullRange = Range(
-        start=Position(line=0, character=0),
-        end=Position(line=lineCount, character=0)
-    )
+    # lineCount = len(document.lines)
+    # fullRange = Range(
+    #     start=Position(line=0, character=0),
+    #     end=Position(line=lineCount, character=0)
+    # )
     
     edit = WorkspaceEdit(
         changes={
             uri: [
                 TextEdit(
-                    range=fullRange,
-                    new_text=response.text
+                    range=rangeParam,
+                    newText=response.text
                 )
             ]
         }
     )
     
-    server.applyEdit(edit)
+    server.apply_edit(edit)
 
 
 if __name__ == "__main__":
