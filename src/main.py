@@ -14,39 +14,43 @@ from lsprotocol.types import (
     Position,
 )
 
-load_dotenv()
+loadDotenv()
 API_KEY = os.getenv("API_KEY")
 
 server = LanguageServer("ai-code-optimiser", "v0.1")
 
 client = genai.Client(api_key=API_KEY)
 
-generation_config = {
+generationConfig = {
     "temperature": 0.5,
     "maxOutputTokens": 18000,
 }
 
 @server.feature(TEXT_DOCUMENT_CODE_ACTION)
-def code_actions(params: CodeActionParams):
+def codeActions(params: CodeActionParams):
     action = CodeAction(
         title="Optimise with C🫧Di",
         kind=CodeActionKind.RefactorRewrite,
         command=Command(
             title="Optimise with AI",
             command="aiOptimiser.optimise",
-            arguments=[params.text_document.uri]
+            arguments=[params.textDocument.uri]
         )
     )
     
     return [action]
 
 @server.command("aiOptimiser.optimise")
-def optimise_command(params):
+def optimiseCommand(params):
     uri = params[0]
-    document = server.workspace.get_text_document(uri)
+    rangeParam = params[1]
+    document = server.workspace.getTextDocument(uri)
     content = document.source
+
+    # if rangeParams.start.line != rangeParam.end.line or rangeParam.start.character != rangeParam.end.character:
+
     
-    response = client.models.generate_content(
+    response = client.models.generateContent(
         model="gemini-2.5-flash",
         contents=f"""Your job is to fix, add comments and 
         refactor code (comments should only be about the 
@@ -66,24 +70,24 @@ def optimise_command(params):
         entire files of code. Read this file {content}""",
     )
     
-    line_count = len(document.lines)
-    full_range = Range(
+    lineCount = len(document.lines)
+    fullRange = Range(
         start=Position(line=0, character=0),
-        end=Position(line=line_count, character=0)
+        end=Position(line=lineCount, character=0)
     )
     
     edit = WorkspaceEdit(
         changes={
             uri: [
                 TextEdit(
-                    range=full_range,
+                    range=fullRange,
                     new_text=response.text
                 )
             ]
         }
     )
     
-    server.apply_edit(edit)
+    server.applyEdit(edit)
 
 
 if __name__ == "__main__":
