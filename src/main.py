@@ -34,7 +34,7 @@ def codeActions(params: CodeActionParams):
         command=Command(
             title="Optimise with AI",
             command="aiOptimiser.optimise",
-            arguments=[params.textDocument.uri, params.range]
+            arguments=[params.text_document.uri, params.range]
         )
     )
     
@@ -43,9 +43,13 @@ def codeActions(params: CodeActionParams):
 @server.command("aiOptimiser.optimise")
 def optimiseCommand(params):
     uri = params[0]
-    rangeParam = params[1]
+    rangeDict = params[1]
+    rangeParam = Range(
+        start=Position(line=rangeDict['start']['line'], character=rangeDict['start']['character']),
+        end=Position(line=rangeDict['end']['line'], character=rangeDict['end']['character'])
+    )
     document = server.workspace.get_text_document(uri)
-    content = document.source
+    # content = document.source
 
     if rangeParam.start.line != rangeParam.end.line or rangeParam.start.character != rangeParam.end.character:
         lines = document.lines[rangeParam.start.line:rangeParam.end.line + 1]
@@ -53,7 +57,7 @@ def optimiseCommand(params):
     else:
         content = document.source
     
-    response = client.models.generateContent(
+    response = client.models.generate_content(
         model="gemini-2.5-flash",
         contents=f"""Your job is to fix, add comments and 
         refactor code (comments should only be about the 
@@ -84,7 +88,7 @@ def optimiseCommand(params):
             uri: [
                 TextEdit(
                     range=rangeParam,
-                    newText=response.text
+                    new_text=response.text
                 )
             ]
         }
