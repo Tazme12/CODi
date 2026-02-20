@@ -17,10 +17,11 @@ function activate(context) {
     documentSelector: [
       { scheme: 'file', language: 'python' },
       { scheme: 'file', language: 'css' },
-      { scheme: 'file', language: 'javascript' }
+      { scheme: 'file', language: 'javascript' },
+      { scheme: 'file', language: 'html' }
     ],
     synchronize: {
-      fileEvents: vscode.workspace.createFileSystemWatcher('**/*.{py, css, js}')
+      fileEvents: vscode.workspace.createFileSystemWatcher('**/*.{py, css, js, html}')
     },
     outputChannel: outputChannel
   };

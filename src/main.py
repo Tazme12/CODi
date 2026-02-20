@@ -49,7 +49,6 @@ def optimiseCommand(params):
         end=Position(line=rangeDict['end']['line'], character=rangeDict['end']['character'])
     )
     document = server.workspace.get_text_document(uri)
-    # content = document.source
 
     if rangeParam.start.line != rangeParam.end.line or rangeParam.start.character != rangeParam.end.character:
         lines = document.lines[rangeParam.start.line:rangeParam.end.line + 1]

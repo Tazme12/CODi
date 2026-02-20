@@ -7,7 +7,7 @@
       "vscode": "^1.60.0"
     },
     "categories": ["Programming Languages"],
-    "activationEvents": ["onLanguage:python", "onLanguage:css", "onLanguage:javascript"],
+    "activationEvents": ["onLanguage:python", "onLanguage:css", "onLanguage:javascript", "onLanguage:html"],
     "main": "./src/extension.js",
     "contributes": {},
     "dependencies": {

@@ -112,6 +112,7 @@ See `requirements.txt` for the complete list.
 - Python (`.py`)
 - CSS (`.css`)
 - JavaScript (`.js`)
+- HTML (`.html`)
 
 ## Development
 
