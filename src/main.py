@@ -44,6 +44,7 @@ def codeActions(params: CodeActionParams):
 def optimiseCommand(params):
     uri = params[0]
     rangeDict = params[1]
+    document = server.workspace.get_text_document(uri)
 
     isSelected = (
         rangeDict['start']['line'] != rangeDict['end']['line'] or
@@ -62,12 +63,11 @@ def optimiseCommand(params):
     else:
         content = document.source
         docLength = len(document.lines)
-        fullRange = Range(
+        selectRange = Range(
             start=Position(line=0, character=0),
             end=Position(line=docLength, character=0)
         )
-        
-    # document = server.workspace.get_text_document(uri)
+
 
     # if selectRange.start.line != selectRange.end.line or selectRange.start.character != selectRange.end.character:
     #     lines = document.lines[selectRange.start.line:selectRange.end.line + 1]
