@@ -40,27 +40,40 @@ def codeActions(params: CodeActionParams):
     
     return [action]
 
-docLength = len(document.lines)
-fullRange = Range(
-    start=Position(line=0, character=0),
-    end=Position(line=docLength, character=0)
-)
-
 @server.command("aiOptimiser.optimise")
 def optimiseCommand(params):
     uri = params[0]
     rangeDict = params[1]
-    selectRange = Range(
-        start=Position(line=rangeDict['start']['line'], character=rangeDict['start']['character']),
-        end=Position(line=rangeDict['end']['line'], character=rangeDict['end']['character'])
-    )
-    document = server.workspace.get_text_document(uri)
 
-    if selectRange.start.line != selectRange.end.line or selectRange.start.character != selectRange.end.character:
-        lines = document.lines[selectRange.start.line:selectRange.end.line + 1]
+    isSelected = (
+        rangeDict['start']['line'] != rangeDict['end']['line'] or
+        rangeDict['start']['character'] != rangeDict['end']['character']
+    )
+
+    if isSelected:
+        startLine = rangeDict['start']['line']
+        endLine = rangeDict['end']['line']
+        lines = document.lines[startLine:endLine + 1]
         content = '\n'.join(lines)
+        selectRange = Range(
+            start=Position(line=startLine, character=rangeDict['start']['character']),
+            end=Position(line=endLine, character=rangeDict['end']['character'])
+        )
     else:
         content = document.source
+        docLength = len(document.lines)
+        fullRange = Range(
+            start=Position(line=0, character=0),
+            end=Position(line=docLength, character=0)
+        )
+        
+    # document = server.workspace.get_text_document(uri)
+
+    # if selectRange.start.line != selectRange.end.line or selectRange.start.character != selectRange.end.character:
+    #     lines = document.lines[selectRange.start.line:selectRange.end.line + 1]
+    #     content = '\n'.join(lines)
+    # else:
+    #     content = document.source
     
     response = client.models.generate_content(
         model="gemini-2.5-flash",
