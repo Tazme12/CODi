@@ -40,18 +40,24 @@ def codeActions(params: CodeActionParams):
     
     return [action]
 
+docLength = len(document.lines)
+fullRange = Range(
+    start=Position(line=0, character=0),
+    end=Position(line=docLength, character=0)
+)
+
 @server.command("aiOptimiser.optimise")
 def optimiseCommand(params):
     uri = params[0]
     rangeDict = params[1]
-    rangeParam = Range(
+    selectRange = Range(
         start=Position(line=rangeDict['start']['line'], character=rangeDict['start']['character']),
         end=Position(line=rangeDict['end']['line'], character=rangeDict['end']['character'])
     )
     document = server.workspace.get_text_document(uri)
 
-    if rangeParam.start.line != rangeParam.end.line or rangeParam.start.character != rangeParam.end.character:
-        lines = document.lines[rangeParam.start.line:rangeParam.end.line + 1]
+    if selectRange.start.line != selectRange.end.line or selectRange.start.character != selectRange.end.character:
+        lines = document.lines[selectRange.start.line:selectRange.end.line + 1]
         content = '\n'.join(lines)
     else:
         content = document.source
@@ -76,17 +82,11 @@ def optimiseCommand(params):
         entire files of code. Read this file {content}""",
     )
     
-    # lineCount = len(document.lines)
-    # fullRange = Range(
-    #     start=Position(line=0, character=0),
-    #     end=Position(line=lineCount, character=0)
-    # )
-    
     edit = WorkspaceEdit(
         changes={
             uri: [
                 TextEdit(
-                    range=rangeParam,
+                    range=selectRange,
                     new_text=response.text
                 )
             ]

@@ -36,7 +36,7 @@ function activate(context) {
   client.start().then(() => {
     outputChannel.appendLine('CODi started successfully');
   }).catch(error => {
-    outputChannel.appendLine('ERROR: ' + error.toString());
+    outputChannel.appendLine('Error: ' + error.toString());
     vscode.window.showErrorMessage('Code Optimisation Diagnostics intelligence failed: ' + error.message);
   });
 }
