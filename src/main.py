@@ -58,22 +58,13 @@ def optimiseCommand(params):
         content = '\n'.join(lines)
         selectRange = Range(
             start=Position(line=startLine, character=rangeDict['start']['character']),
-            end=Position(line=endLine, character=rangeDict['end']['character'])
-        )
+            end=Position(line=endLine, character=rangeDict['end']['character']))
     else:
         content = document.source
         docLength = len(document.lines)
         selectRange = Range(
             start=Position(line=0, character=0),
-            end=Position(line=docLength, character=0)
-        )
-
-
-    # if selectRange.start.line != selectRange.end.line or selectRange.start.character != selectRange.end.character:
-    #     lines = document.lines[selectRange.start.line:selectRange.end.line + 1]
-    #     content = '\n'.join(lines)
-    # else:
-    #     content = document.source
+            end=Position(line=docLength, character=0))
     
     response = client.models.generate_content(
         model="gemini-2.5-flash",
