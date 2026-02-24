@@ -136,12 +136,15 @@ def completeCommand(params):
 
     response = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents=f"""You will be given a selected piece of code and your job 
-        is to complete the selected text. You must not change anything that 
+        contents=f"""You will be given a selected function and your job 
+        is to complete the selected function. You must not change anything that 
         is already there, you must understand the nature in which the selected 
         text is written and complete the function in that way, you must not add 
         any comments. You must complete the file in the most simple, easy to understand 
-        and simplified version of the code you wish to add. Read this file {content}""",
+        and simplified version of the code you wish to add. keep any subtle details from 
+        the original code such as the spacing. Dont add any random gaps between lines. 
+        indentation and variable naming types. You must not replace code, only appropriaely 
+        add to it. remove any markdown, and dont mention it. Read this file {content}""",
     )
     
     edit = WorkspaceEdit(
