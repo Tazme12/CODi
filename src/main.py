@@ -12,6 +12,7 @@ from lsprotocol.types import (
     WorkspaceEdit,
     Range,
     Position,
+    MessageType
 )
 
 load_dotenv()
@@ -28,7 +29,7 @@ generationConfig = {
 
 @server.feature(TEXT_DOCUMENT_CODE_ACTION)
 def codeActions(params: CodeActionParams):
-    action = CodeAction(
+    optimise = CodeAction(
         title="Optimise with C🫧Di",
         kind=CodeActionKind.RefactorRewrite,
         command=Command(
@@ -37,8 +38,18 @@ def codeActions(params: CodeActionParams):
             arguments=[params.text_document.uri, params.range]
         )
     )
+
+    complete = CodeAction(
+        title="Complete with C🫧Di",
+        kind=CodeActionKind.RefactorRewrite,
+        command=Command(
+            title="Complete with AI",
+            command="aiComplete.complete",
+            arguments=[params.text_document.uri, params.range]
+        )
+    )
     
-    return [action]
+    return [optimise, complete]
 
 @server.command("aiOptimiser.optimise")
 def optimiseCommand(params):
@@ -99,19 +110,6 @@ def optimiseCommand(params):
     
     server.apply_edit(edit)
 
-@server.feature(TEXT_DOCUMENT_CODE_ACTION)
-def codeActions(params: CodeActionParams):
-    action = CodeAction(
-        title="Complete with C🫧Di",
-        kind=CodeActionKind.RefactorRewrite,
-        command=Command(
-            title="Complete with AI",
-            command="aiComplete.complete",
-            arguments=[params.text_document.uri, params.range]
-        )
-    )
-    
-    return [action]
 
 @server.command("aiComplete.complete")
 def completeCommand(params):
@@ -133,16 +131,17 @@ def completeCommand(params):
             start=Position(line=startLine, character=rangeDict['start']['character']),
             end=Position(line=endLine, character=rangeDict['end']['character']))
     else:
-        pass
+        server.show_message("Full document changes unavailable with this option.", MessageType.Error)
+        return
 
     response = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents=f"""You will be given a selected piece of code and your job
-         is to complete the selected text. You must not change anything that
-          is already there, you must understand the nature in which the selected
-           text is written and complete the function in that way, you must not add
-            any comments. You must complete the file in the most simple, easy to understand
-             and simplified version of the code you wish to add. Read this file {content}""",
+        contents=f"""You will be given a selected piece of code and your job 
+        is to complete the selected text. You must not change anything that 
+        is already there, you must understand the nature in which the selected 
+        text is written and complete the function in that way, you must not add 
+        any comments. You must complete the file in the most simple, easy to understand 
+        and simplified version of the code you wish to add. Read this file {content}""",
     )
     
     edit = WorkspaceEdit(
