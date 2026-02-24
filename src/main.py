@@ -99,6 +99,64 @@ def optimiseCommand(params):
     
     server.apply_edit(edit)
 
+@server.feature(TEXT_DOCUMENT_CODE_ACTION)
+def codeActions(params: CodeActionParams):
+    action = CodeAction(
+        title="Complete with C🫧Di",
+        kind=CodeActionKind.RefactorRewrite,
+        command=Command(
+            title="Complete with AI",
+            command="aiComplete.complete",
+            arguments=[params.text_document.uri, params.range]
+        )
+    )
+    
+    return [action]
+
+@server.command("aiComplete.complete")
+def completeCommand(params):
+    uri = params[0]
+    rangeDict = params[1]
+    document = server.workspace.get_text_document(uri)
+
+    isSelected = (
+        rangeDict['start']['line'] != rangeDict['end']['line'] or
+        rangeDict['start']['character'] != rangeDict['end']['character']
+    )
+
+    if isSelected:
+        startLine = rangeDict['start']['line']
+        endLine = rangeDict['end']['line']
+        lines = document.lines[startLine:endLine + 1]
+        content = '\n'.join(lines)
+        selectRange = Range(
+            start=Position(line=startLine, character=rangeDict['start']['character']),
+            end=Position(line=endLine, character=rangeDict['end']['character']))
+    else:
+        pass
+
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=f"""You will be given a selected piece of code and your job
+         is to complete the selected text. You must not change anything that
+          is already there, you must understand the nature in which the selected
+           text is written and complete the function in that way, you must not add
+            any comments. You must complete the file in the most simple, easy to understand
+             and simplified version of the code you wish to add. Read this file {content}""",
+    )
+    
+    edit = WorkspaceEdit(
+        changes={
+            uri: [
+                TextEdit(
+                    range=selectRange,
+                    new_text=response.text
+                )
+            ]
+        }
+    )
+    
+    server.apply_edit(edit)
 
 if __name__ == "__main__":
     server.start_io()
