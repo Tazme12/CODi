@@ -2,6 +2,7 @@ import os
 from google import genai
 from dotenv import load_dotenv
 from pygls.server import LanguageServer
+import re
 from lsprotocol.types import (
     TEXT_DOCUMENT_CODE_ACTION,
     CodeAction,
@@ -161,12 +162,14 @@ def completeCommand(params):
         when context is needed, use this file {jsTrain}.""",
     )
     
+    cleanedText = re.sub(r'\n\n\n+', '\n\n', response.text)
+    
     edit = WorkspaceEdit(
         changes={
             uri: [
                 TextEdit(
                     range=selectRange,
-                    new_text=response.text
+                    new_text=cleanedText
                 )
             ]
         }
