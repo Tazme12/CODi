@@ -22,6 +22,17 @@ server = LanguageServer("ai-code-optimiser", "v0.1")
 
 client = genai.Client(api_key=API_KEY)
 
+def readPyTraining():
+    with open("/Users/cameronthornton/CODi/training/reference.py", "r") as file:
+        return file.read()
+
+def readJSTraining():
+    with open("/Users/cameronthornton/CODi/training/reference.js", "r") as file:
+        return file.read()
+
+pyTrain = readPyTraining()
+jsTrain = readJSTraining()
+
 generationConfig = {
     "temperature": 0.5,
     "maxOutputTokens": 18000,
@@ -144,7 +155,8 @@ def completeCommand(params):
         and simplified version of the code you wish to add. keep any subtle details from 
         the original code such as the spacing indentation and variable naming types. 
         Dont add any random gaps between lines. You must not replace code, only appropriaely 
-        add to it. remove any markdown, and dont mention it. Read this file {content}""",
+        add to it. remove any markdown, and dont mention it. Read this file {content}. 
+        To help understand what the completed function looks like use this file {jsTrain}.""",
     )
     
     edit = WorkspaceEdit(
