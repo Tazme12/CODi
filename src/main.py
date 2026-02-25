@@ -148,15 +148,17 @@ def completeCommand(params):
     response = client.models.generate_content(
         model="gemini-2.5-flash",
         contents=f"""You will be given a selected function and your job 
-        is to complete the selected function. You must not change anything that 
+        is to complete the selected function. You MUST NOT touch the code that 
         is already there, you must understand the nature in which the selected 
         function is written and complete the function in that way, you must not add 
         any comments. You must complete the file in the most simple, easy to understand 
         and simplified version of the code you wish to add. keep any subtle details from 
         the original code such as the spacing indentation and variable naming types. 
-        Dont add any random gaps between lines. You must not replace code, only appropriaely 
-        add to it. remove any markdown, and dont mention it. Read this file {content}. 
-        To help understand what the completed function looks like use this file {jsTrain}.""",
+        Do not add blank lines within functions. Maintain the original spacing and line 
+        breaks exactly as they appear. Only add necessary line breaks between 
+        functions or logical sections. remove any markdown, and dont mention it. Read this 
+        file {content}. The completed function must look like however in the right context 
+        when context is needed, use this file {jsTrain}.""",
     )
     
     edit = WorkspaceEdit(
