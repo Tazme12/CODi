@@ -45,6 +45,8 @@ pip install -r requirements.txt
 4. Configure API Key
 
 Create a `.env` file in the project root and add your Google API key:
+
+[Click here to create API key](https://aistudio.google.com/projects)
 ```
 API_KEY=your_google_api_key_here
 ```
