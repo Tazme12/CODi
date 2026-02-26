@@ -35,7 +35,7 @@ pyTrain = readPyTraining()
 jsTrain = readJSTraining()
 
 generationConfig = {
-    "temperature": 0.5,
+    "temperature": 0.1,
     "maxOutputTokens": 18000,
 }
 
@@ -140,16 +140,17 @@ def completeCommand(params):
         lines = document.lines[startLine:endLine + 1]
         content = '\n'.join(lines)
         selectRange = Range(
-            start=Position(line=startLine, character=rangeDict['start']['character']),
-            end=Position(line=endLine, character=rangeDict['end']['character']))
+            start=Position(line=endLine, character=rangeDict['end']['character']),
+            end=Position(line=endLine, character=rangeDict['end']['character'])
+        )
     else:
         server.show_message("Full document changes unavailable with this option.", MessageType.Error)
         return
 
     response = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents=f"""You will be given a selected function and your job 
-        is to complete the selected function. You MUST NOT touch the code that 
+        contents=f"""You are given an INCOMPLETE function. Return ONLY the missing code 
+        that completes it. You MUST NOT touch the code that 
         is already there, you must understand the nature in which the selected 
         function is written and complete the function in that way, you must not add 
         any comments. You must complete the file in the most simple, easy to understand 
