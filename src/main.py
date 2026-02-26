@@ -157,9 +157,10 @@ def completeCommand(params):
         the original code such as the spacing indentation and variable naming types. 
         Do not add blank lines within functions. Maintain the original spacing and line 
         breaks exactly as they appear. Only add necessary line breaks between 
-        functions or logical sections. remove any markdown, and dont mention it. Read this 
-        file {content}. The completed function must look like however in the right context 
-        when context is needed, use this file {jsTrain}.""",
+        functions or logical sections. Your job must ADD to the code, DO NOT REPLACE IT. 
+        remove any markdown, and dont mention it. Read this file {content}. The completed 
+        function must look like however in the right context when context is needed, 
+        use this file {jsTrain}.""",
     )
     
     cleanedText = re.sub(r'\n\n\n+', '\n\n', response.text)
