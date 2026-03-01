@@ -91,22 +91,15 @@ def optimiseCommand(params):
     
     response = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents=f"""Your job is to fix, add comments and 
-        refactor code (comments should only be about the 
-        individual important lines of code, comments should 
-        be no more than 7 words, there should be a minimum 
-        of 3 comments per function or key section of code. 
-        comments should be put above the intended line and 
-        not next to it, there must not be a comment for 
-        every line of code), you must not change 
-        anything that does not need to be changed all 
-        variables must be in camel case and the code 
-        must still work the same way or the intended way. 
-        you must not display your thinking. remove any markdown,
-        and dont mention it. You also must not generate any code 
-        that is not necessary to be generated, your purpose is 
-        to fix, add comments and refactor code, not to create 
-        entire files of code. Read this file {content}""",
+        contents=f"""Your job is to refactor code, you must not 
+        add any comments, you must not change anything that 
+        does not need to be changed all variables must be in 
+        camel case and the code must still work the same way or 
+        the intended way. you must not display your thinking. 
+        remove any markdown, and dont mention it. You also must 
+        not generate any code that is not necessary to be 
+        generated, your purpose is only refactor code, not to create 
+        entire chunks of code. Read this file {content}""",
     )
     
     edit = WorkspaceEdit(
