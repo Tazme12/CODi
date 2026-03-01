@@ -60,8 +60,18 @@ def codeActions(params: CodeActionParams):
             arguments=[params.text_document.uri, params.range]
         )
     )
+
+    comment = CodeAction(
+        title="Comment with C🫧Di",
+        kind=CodeActionKind.RefactorRewrite,
+        command=Command(
+            title="Comment with AI",
+            command="aiComment.comment",
+            arguments=[params.text_document.uri, params.range]
+        )
+    )
     
-    return [optimise, complete]
+    return [optimise, complete, comment]
 
 @server.command("aiOptimiser.optimise")
 def optimiseCommand(params):
@@ -165,6 +175,59 @@ def completeCommand(params):
                 TextEdit(
                     range=selectRange,
                     new_text=cleanedText
+                )
+            ]
+        }
+    )
+    
+    server.apply_edit(edit)
+
+@server.command("aiComment.comment")
+def commentCommand(params):
+    uri = params[0]
+    rangeDict = params[1]
+    document = server.workspace.get_text_document(uri)
+
+    isSelected = (
+        rangeDict['start']['line'] != rangeDict['end']['line'] or
+        rangeDict['start']['character'] != rangeDict['end']['character']
+    )
+
+    if isSelected:
+        startLine = rangeDict['start']['line']
+        endLine = rangeDict['end']['line']
+        lines = document.lines[startLine:endLine + 1]
+        content = '\n'.join(lines)
+        selectRange = Range(
+            start=Position(line=startLine, character=rangeDict['start']['character']),
+            end=Position(line=endLine, character=rangeDict['end']['character']))
+    else:
+        content = document.source
+        docLength = len(document.lines)
+        selectRange = Range(
+            start=Position(line=0, character=0),
+            end=Position(line=docLength, character=0))
+    
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=f"""Your purpose is only to add comments to 
+        the given code. You must not add, change, fix or 
+        delete any code. Remove any markdown, and do not 
+        mention it. (comments should only be about the 
+        individual important lines of code, comments should 
+        be no more than 7 words, there should be a minimum 
+        of 3 comments per function or key section of code. 
+        comments should be put above the intended line and 
+        not next to it, there must not be a comment for every 
+        line of code). Read this file {content}""",
+    )
+    
+    edit = WorkspaceEdit(
+        changes={
+            uri: [
+                TextEdit(
+                    range=selectRange,
+                    new_text=response.text
                 )
             ]
         }
