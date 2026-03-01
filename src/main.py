@@ -174,26 +174,3 @@ def completeCommand(params):
 
 if __name__ == "__main__":
     server.start_io()
-
-# subprocess.run(['open', '-a', 'Visual Studio Code', filename])
-# subprocess.run(['open', '-a', 'Visual Studio Code', 'changed-code.py'])
-
-# def showDiffWithAccept(oldFile, newFile):
-#     with open(oldFile, 'r') as file:
-#         oldLines = file.readlines()
-    
-#     with open(newFile, 'r') as file:
-#         newLines = file.readlines()
-    
-#     diff = difflib.unified_diff(oldLines, newLines, fromfile='Original', tofile='Refactored', lineterm='')
-    
-#     choice = input("Accept changes? (y/n): ").lower()
-    
-#     if choice == 'y':
-#         with open(oldFile, 'w') as file:
-#             file.writelines(newLines)
-#         print(f"Changes applied to {oldFile}")
-#     elif choice == 'n':
-#         print("Changes rejected")
-
-# showDiffWithAccept(filename, 'changed-code.py')
