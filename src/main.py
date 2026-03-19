@@ -179,15 +179,14 @@ def completeCommand(params):
             ]
         }
     )
-    
-    with open ("/Users/cameronthornton/CODi/history/history.txt", "a") as file:
-        return file.write(edit)
-        file.close()
-    
-    with open ("/Users/cameronthornton/CODi/history/history.txt", "r") as file:
-        return file.read()
+
+    strEdit = str(edit)
 
     server.apply_edit(edit)
+    
+    with open ("/Users/cameronthornton/CODi/history/history.txt", "a") as file:
+        return file.write(strEdit)
+        file.close()
 
 @server.command("aiComment.comment")
 def commentCommand(params):
