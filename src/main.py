@@ -185,10 +185,10 @@ def completeCommand(params):
 
     server.apply_edit(edit)
 
-    dt = datetime.utcnow
+    dt = datetime.utcnow()
 
     with open ("/Users/cameronthornton/CODi/history/history.txt", "a") as file:
-        return file.write(f"{dt} : {strResponse} \n")
+        return file.write(f"{dt} : {strResponse} \n\n\n")
         file.close()
 
 @server.command("aiComment.comment")
