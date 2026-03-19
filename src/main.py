@@ -1,4 +1,5 @@
 import os
+from datetime import datetime
 from google import genai
 from dotenv import load_dotenv
 from pygls.server import LanguageServer
@@ -183,9 +184,11 @@ def completeCommand(params):
     strEdit = str(edit)
 
     server.apply_edit(edit)
-    
+
+    dt = datetime.utcnow
+
     with open ("/Users/cameronthornton/CODi/history/history.txt", "a") as file:
-        return file.write(strEdit)
+        return file.write(f"{dt} : {strEdit}")
         file.close()
 
 @server.command("aiComment.comment")
