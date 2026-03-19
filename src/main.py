@@ -180,12 +180,12 @@ def completeCommand(params):
         }
     )
     
-    with open ("/Users/cameronthornton/CODi/history/history.txt", "r") as file:
-        return file.read()
-
-    with open ("/Users/cameronthornton/CODi/history/history.txt", "w") as file:
+    with open ("/Users/cameronthornton/CODi/history/history.txt", "a") as file:
         return file.write(edit)
         file.close()
+    
+    with open ("/Users/cameronthornton/CODi/history/history.txt", "r") as file:
+        return file.read()
 
     server.apply_edit(edit)
 
