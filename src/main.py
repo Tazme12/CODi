@@ -122,6 +122,13 @@ def optimiseCommand(params):
             ]
         }
     )
+
+    with open ("/Users/cameronthornton/CODi/history/history.txt", "r") as file:
+        return file.read()
+
+    with open ("/Users/cameronthornton/CODi/history/history.txt", "w") as file:
+        return file.write(edit)
+        file.close()
     
     server.apply_edit(edit)
 
