@@ -102,15 +102,17 @@ def optimiseCommand(params):
     
     response = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents=f"""Your job is to refactor code, you must not 
-        add any comments, you must not change anything that 
-        does not need to be changed all variables must be in 
-        camel case and the code must still work the same way or 
-        the intended way. you must not display your thinking. 
-        remove any markdown, and dont mention it. You also must 
-        not generate any code that is not necessary to be 
-        generated, your purpose is only refactor code, not to create 
-        entire chunks of code. Read this file {content}""",
+        contents=f"""Your job is to refactor the provided code. You must use 
+        camel case for all function and variable names. You must eliminate global 
+        mutable state by passing data structures as parameters instead. You must 
+        replace any while loops used for iteration with for loops. You must replace 
+        string concatenation and str() calls with f-strings. You must extract magic 
+        numbers and hardcoded values to named constants at the top of the file. You 
+        must flatten any nested if/else chains into if/elif chains. You must not add 
+        new functionality or generate code beyond what is needed to refactor. You must 
+        not add comments. You must not wrap output in markdown, and do not mention 
+        it. The refactored code must behave identically to the original. You must not 
+        display your thinking. Refactor the following code: {content}""",
     )
     
     edit = WorkspaceEdit(
