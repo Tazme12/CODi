@@ -1,19 +1,19 @@
 # CODi - Code Optimization Diagnostics Intelligence
 
-An AI-powered VS Code extension that automatically refactors, optimizes, and completes your code using Google's Gemini AI.
+An AI-powered VS Code extension that automatically refactors, optimises, and completes your code using Google's Gemini AI.
 
 ## Overview
 
-CODi is a VS Code extension that leverages Google's Gemini 2.5 Flash model to intelligently refactor your code, add meaningful comments, ensure consistent code style, and complete partially written functions across Python, CSS, and JavaScript files.
+CODi is a VS Code extension that leverages Google's Gemini 2.5 Flash model to intelligently refactor your code, add meaningful comments, ensure consistent code style, and complete partially written functions across Python, CSS, HTML, and JavaScript files.
 
 ## Features
 
-- **AI-Powered Code Optimization**: Uses Google Gemini AI to analyze and refactor your code
+- **AI-Powered Code Optimisation**: Uses Google Gemini AI to analyse and refactor your code
 - **Intelligent Code Completion**: Automatically completes partially written functions while maintaining your coding style
 - **Smart Commenting**: Automatically adds concise, meaningful comments to important code sections
-- **Selective Optimization**: Works on selected text or entire files
+- **Selective Optimisation**: Works on selected text or entire files
 - **Code Refactoring**: Ensures consistent variable naming (camelCase) and code structure
-- **Multi-Language Support**: Works with Python, CSS, and JavaScript files
+- **Multi-Language Support**: Works with Python, CSS, HTML, and JavaScript files
 - **Language Server Protocol**: Built using the Language Server Protocol for robust IDE integration
 
 ## Installation
@@ -62,18 +62,18 @@ args: ['/path/to/your/CODi/src/main.py']
 
 CODi provides two main features accessible through the code actions menu:
 
-### 1. Optimize with C🫧Di
+### 1. Optimise with C🫧Di
 
 Refactors and adds comments to your code.
 
-**Full File Optimization:**
+**Full File Optimisation:**
 1. Open a Python, CSS, or JavaScript file in VS Code
 2. Right-click anywhere in the editor (without selecting text)
-3. Select "Optimize with C🫧Di" from the code actions menu
-4. The entire file will be analyzed and optimized
+3. Select "Optimise with C🫧Di" from the code actions menu
+4. The entire file will be analysed and optimised
 
-**Selected Text Optimization:**
-1. Select the code you want to optimize
+**Selected Text Optimisation:**
+1. Select the code you want to optimise
 2. Right-click on the selection
 3. Select "Optimize with C🫧Di" from the code actions menu
 4. Only the selected code will be refactored
@@ -95,10 +95,10 @@ Completes partially written functions while maintaining your coding style.
 CODi operates as a Language Server Protocol (LSP) implementation:
 
 1. **Extension Activation**: When you open a supported file, the VS Code extension (`extension.js`) starts the Python language server
-2. **Language Server**: The Python server (`main.py`) runs continuously, listening for optimization and completion requests
+2. **Language Server**: The Python server (`main.py`) runs continuously, listening for optimisation and completion requests
 3. **Code Analysis**: When triggered, the code (selected or full file) is sent to Google's Gemini 2.5 Flash model
 4. **AI Processing**: 
-   - **Optimize**: Refactors code with these rules:
+   - **Optimise**: Refactors code with these rules:
      - Adds 3+ concise comments per function (max 7 words each)
      - Converts variables to camelCase
      - Refactors code while maintaining functionality
@@ -111,13 +111,13 @@ CODi operates as a Language Server Protocol (LSP) implementation:
      - Completes code in a simple, easy-to-understand way
      - Does not add comments
      - Only adds code, never replaces existing code
-5. **Application**: The optimized or completed code replaces the selected text in your editor
+5. **Application**: The optimised or completed code replaces the selected text in your editor
 
 ## Configuration
 
 The AI model is configured with the following parameters:
 - **Model**: gemini-2.5-flash
-- **Temperature**: 0.5 (balanced creativity and consistency)
+- **Temperature**: 0.1 (balanced creativity and consistency)
 - **Max Output Tokens**: 18,000
 
 ## Project Structure
@@ -165,7 +165,7 @@ To work on this extension:
 ## Troubleshooting
 
 **Extension not activating:**
-- Check the output channel "Code Optimization Diagnostics intelligence" for error messages
+- Check the output channel "Code Optimisation Diagnostics intelligence" for error messages
 - Ensure Python 3 is installed and accessible via `python3` command
 - Verify the path to `main.py` is correct in `extension.js`
 
