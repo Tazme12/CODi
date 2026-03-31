@@ -155,18 +155,17 @@ def completeCommand(params):
 
     response = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents=f"""You are given an INCOMPLETE function. Return ONLY the missing code 
-        that completes it. You MUST NOT touch the code that 
-        is already there, you must understand the nature in which the selected 
-        function is written and complete the function in that way, you must not add 
-        any comments. You must complete the file in the most simple, easy to understand 
-        and simplified version of the code you wish to add. keep any subtle details from 
-        the original code such as the spacing indentation and variable naming types. 
-        Do not add blank lines within functions. Maintain the original spacing and line 
-        breaks exactly as they appear. Only add necessary line breaks between 
-        functions or logical sections. Your job must ADD to the code, DO NOT REPLACE IT. 
-        remove any markdown, and dont mention it. Read this file {content}. The completed 
-        function must look like however in the right context when context is needed, 
+        contents=f"""You are given an INCOMPLETE function. Return ONLY the missing code that 
+        completes it. You MUST NOT touch the code that is already there, you must understand 
+        the nature in which the selected function is written and complete the function in 
+        that way, you must not add any comments. You must complete the file in the most 
+        simple, easy to understand and simplified version of the code you wish to add. 
+        keep any subtle details from the original code such as the spacing indentation 
+        and variable naming types. Do not add blank lines within functions. Maintain the 
+        original spacing and line breaks exactly as they appear. Only add necessary line 
+        breaks between functions or logical sections. Your job must ADD to the code, DO NOT 
+        REPLACE IT. remove any markdown, and dont mention it. Read this file {content}. The 
+        completed function must look like however in the right context when context is needed, 
         use this file {jsTrain}.""",
     )
     
