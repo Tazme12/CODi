@@ -3,6 +3,7 @@ from datetime import datetime
 from google import genai
 from dotenv import load_dotenv
 from pygls.server import LanguageServer
+import json
 import re
 from lsprotocol.types import (
     TEXT_DOCUMENT_CODE_ACTION,
@@ -186,11 +187,23 @@ def completeCommand(params):
 
     server.apply_edit(edit)
 
-    dt = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
-
-    with open ("/Users/cameronthornton/CODi/history/history.txt", "a") as file:
-        return file.write(f"{dt}: \n {strResponse} \n\n\n")
-        file.close()
+    historyEntry = {
+        "timestamp": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S"),
+        "command": "complete",
+        "file": uri,
+        "input": content,
+        "output": response.text
+    }
+    
+    historyPath = "/Users/cameronthornton/CODi/history/history.json"
+    
+    try:
+        with open(historyPath, "r") as file:
+            history = json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
+        history = []
+    
+    history.append(historyEntry)
 
 @server.command("aiComment.comment")
 def commentCommand(params):
