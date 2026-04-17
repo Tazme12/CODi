@@ -172,6 +172,27 @@ def completeCommand(params):
     
     cleanedText = re.sub(r'\n\n\n+', '\n\n', response.text)
     
+    historyEntry = {
+        "timestamp": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S"),
+        "command": "complete",
+        "file": uri,
+        "input": content,
+        "output": cleanedText
+    }
+    
+    historyPath = "/Users/cameronthornton/CODi/history/history.json"
+    
+    try:
+        with open(historyPath, "r") as file:
+            history = json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
+        history = []
+    
+    history.append(historyEntry)
+
+    with open(historyPath, "w") as file:
+        json.dump(history, file, indent=2)
+
     edit = WorkspaceEdit(
         changes={
             uri: [
@@ -186,24 +207,6 @@ def completeCommand(params):
     strResponse = str(response)
 
     server.apply_edit(edit)
-
-    historyEntry = {
-        "timestamp": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S"),
-        "command": "complete",
-        "file": uri,
-        "input": content,
-        "output": response.text
-    }
-    
-    historyPath = "/Users/cameronthornton/CODi/history/history.json"
-    
-    try:
-        with open(historyPath, "r") as file:
-            history = json.load(file)
-    except (FileNotFoundError, json.JSONDecodeError):
-        history = []
-    
-    history.append(historyEntry)
 
 @server.command("aiComment.comment")
 def commentCommand(params):
