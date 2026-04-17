@@ -1,4 +1,4 @@
-# CODi - Code Optimization Diagnostics Intelligence
+# CODi - Code Optimisation Diagnostics Intelligence
 
 An AI-powered VS Code extension that automatically refactors, optimises, and completes your code using Google's Gemini AI.
 
@@ -62,7 +62,7 @@ args: ['/path/to/your/CODi/src/main.py']
 
 CODi provides two main features accessible through the code actions menu:
 
-### 1. Optimise with C🫧Di
+### 1. Optimise with CODi
 
 Refactors and adds comments to your code.
 
@@ -75,10 +75,10 @@ Refactors and adds comments to your code.
 **Selected Text Optimisation:**
 1. Select the code you want to optimise
 2. Right-click on the selection
-3. Select "Optimize with C🫧Di" from the code actions menu
+3. Select "Optimise with C🫧DI" from the code actions menu
 4. Only the selected code will be refactored
 
-### 2. Complete with C🫧Di
+### 2. Complete with CODI
 
 Completes partially written functions while maintaining your coding style.
 
@@ -173,7 +173,7 @@ To work on this extension:
 - Verify your Google API key is correctly set in the `.env` file
 - Ensure you have sufficient API quota
 
-**Code not being optimized:**
+**Code not being optimised:**
 - Check that your file is one of the supported languages
 - Look for error messages in the output channel
 
@@ -184,7 +184,7 @@ To work on this extension:
 
 ## Tips for Best Results
 
-### Using Optimize
+### Using Optimise
 - Use on full files for comprehensive refactoring
 - Use on selected text when you only want to improve specific sections
 - Works best with complete functions or logical code blocks
