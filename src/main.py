@@ -47,7 +47,7 @@ def codeActions(params: CodeActionParams):
         title="Optimise with C🫧Di",
         kind=CodeActionKind.RefactorRewrite,
         command=Command(
-            title="Optimise with AI",
+            title="Optimise with CODi",
             command="aiOptimiser.optimise",
             arguments=[params.text_document.uri, params.range]
         )
@@ -57,8 +57,18 @@ def codeActions(params: CodeActionParams):
         title="Complete with C🫧Di",
         kind=CodeActionKind.RefactorRewrite,
         command=Command(
-            title="Complete with AI",
+            title="Complete with CODi",
             command="aiComplete.complete",
+            arguments=[params.text_document.uri, params.range]
+        )
+    )
+
+    explain = CodeAction(
+        title="Explain with C🫧Di",
+        kind=CodeActionKind.RefactorRewrite,
+        command=Command(
+            title="Explain with CODi",
+            command="aiExplain.explain",
             arguments=[params.text_document.uri, params.range]
         )
     )
@@ -67,13 +77,13 @@ def codeActions(params: CodeActionParams):
         title="Comment with C🫧Di",
         kind=CodeActionKind.RefactorRewrite,
         command=Command(
-            title="Comment with AI",
+            title="Comment with CODi",
             command="aiComment.comment",
             arguments=[params.text_document.uri, params.range]
         )
     )
     
-    return [optimise, complete, comment]
+    return [optimise, complete, explain, comment]
 
 @server.command("aiOptimiser.optimise")
 def optimiseCommand(params):
@@ -206,6 +216,50 @@ def completeCommand(params):
 
     strResponse = str(response)
 
+    server.apply_edit(edit)
+
+@server.command("aiExplain.explain")
+def explainCommand(params):
+    uri = params[0]
+    rangeDict = params[1]
+    document = server.workspace.get_text_document(uri)
+
+    isSelected = (
+        rangeDict['start']['line'] != rangeDict['end']['line'] or
+        rangeDict['start']['character'] != rangeDict['end']['character']
+    )
+
+    if isSelected:
+        startLine = rangeDict['start']['line']
+        endLine = rangeDict['end']['line']
+        lines = document.lines[startLine:endLine + 1]
+        content = '\n'.join(lines)
+        selectRange = Range(
+            start=Position(line=startLine, character=rangeDict['start']['character']),
+            end=Position(line=endLine, character=rangeDict['end']['character']))
+    else:
+        content = document.source
+        docLength = len(document.lines)
+        selectRange = Range(
+            start=Position(line=0, character=0),
+            end=Position(line=docLength, character=0))
+    
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=f"""Read this file {content}""",
+    )
+    
+    edit = WorkspaceEdit(
+        changes={
+            uri: [
+                TextEdit(
+                    range=selectRange,
+                    new_text=response.text
+                )
+            ]
+        }
+    )
+    
     server.apply_edit(edit)
 
 @server.command("aiComment.comment")
