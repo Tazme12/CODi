@@ -246,7 +246,11 @@ def explainCommand(params):
     
     response = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents=f"""Read this file {content}""",
+        contents=f"""Your purpose is to understand the content given to you 
+        and give a simple, easy to understand explanation of the content you 
+        have been given. Your explanation should be no more than 15 words long. 
+        All explanations should be done in a comment underneath the content 
+        you have been given. You can find the content in this file {content}""",
     )
     
     edit = WorkspaceEdit(
