@@ -4,7 +4,7 @@ const { LanguageClient, TransportKind } = require('vscode-languageclient/node');
 let client;
 let outputChannel;
 
-function activate(context) {
+function activate() {
   outputChannel = vscode.window.createOutputChannel('Code Optimisation Diagnostics intelligence');
   
   const serverOptions = {
