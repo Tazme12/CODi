@@ -5,3 +5,4 @@ node_modules/*
 CODi.txt
 training/*
 history/*
+venv/*
